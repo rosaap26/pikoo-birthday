@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy 20th Birthday, Pikoo Ndutt! 🎀</title>
+  <meta name="description" content="A special 20th birthday surprise made with love for Pikoo Ndutt (08-12-2006)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Paper grain & floating ambient hearts/confetti -->
+  <div class="paper-overlay" aria-hidden="true"></div>
+  <div id="particles-layer" class="particles-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Controller -->
+  <button id="music-toggle" class="music-pill hidden" type="button" aria-label="Toggle background music">
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="music-label" class="music-label">Play Music</span>
+  </button>
+
+  <main class="stage">
+    <!-- ==================== SCREEN 1: WELCOME ==================== -->
+    <section id="screen-welcome" class="screen active" aria-labelledby="welcome-heading">
+      <div class="card-canvas welcome-canvas">
+        <!-- Decorative Balloon Cluster (Left) -->
+        <div class="deco deco-balloons-left" aria-hidden="true">
+          <svg viewBox="0 0 180 260" class="svg-balloons">
+            <defs>
+              <radialGradient id="balloonGrad1" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ff6b7a" />
+                <stop offset="35%" stop-color="#b51420" />
+                <stop offset="85%" stop-color="#700910" />
+                <stop offset="100%" stop-color="#480408" />
+              </radialGradient>
+              <radialGradient id="balloonGrad2" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ff8593" />
+                <stop offset="40%" stop-color="#a1111c" />
+                <stop offset="90%" stop-color="#5e070c" />
+              </radialGradient>
+            </defs>
+            <!-- Strings -->
+            <path d="M58 100 Q72 165 88 225" stroke="#8C1219" stroke-width="1.8" fill="none" opacity="0.7" />
+            <path d="M115 95 Q102 160 88 225" stroke="#8C1219" stroke-width="1.8" fill="none" opacity="0.7" />
+            <path d="M45 150 Q65 190 88 225" stroke="#8C1219" stroke-width="1.8" fill="none" opacity="0.7" />
+            <path d="M108 158 Q98 192 88 225" stroke="#8C1219" stroke-width="1.8" fill="none" opacity="0.7" />
+
+            <!-- Top-left heart balloon -->
+            <g transform="translate(18, 28) rotate(-14)">
+              <path d="M40 72 C40 72 6 48 6 24 C6 11 17 2 29 2 C36 2 40 7 40 12 C40 7 44 2 51 2 C63 2 74 11 74 24 C74 48 40 72 40 72 Z" fill="url(#balloonGrad1)" />
+              <ellipse cx="24" cy="20" rx="7" ry="11" transform="rotate(-25 24 20)" fill="rgba(255,255,255,0.35)" />
+            </g>
+            <!-- Top-right heart balloon -->
+            <g transform="translate(80, 12) rotate(12)">
+              <path d="M40 72 C40 72 6 48 6 24 C6 11 17 2 29 2 C36 2 40 7 40 12 C40 7 44 2 51 2 C63 2 74 11 74 24 C74 48 40 72 40 72 Z" fill="url(#balloonGrad2)" />
+              <ellipse cx="24" cy="20" rx="7" ry="11" transform="rotate(-25 24 20)" fill="rgba(255,255,255,0.38)" />
+            </g>
+            <!-- Mid-left heart balloon -->
+            <g transform="translate(8, 92) rotate(-8)">
+              <path d="M36 65 C36 65 5 43 5 22 C5 10 15 2 26 2 C32 2 36 6 36 11 C36 6 40 2 46 2 C57 2 67 10 67 22 C67 43 36 65 36 65 Z" fill="url(#balloonGrad2)" />
+              <ellipse cx="22" cy="18" rx="6" ry="9" transform="rotate(-25 22 18)" fill="rgba(255,255,255,0.35)" />
+            </g>
+            <!-- Front-center heart balloon -->
+            <g transform="translate(62, 86) rotate(6)">
+              <path d="M44 79 C44 79 6 52 6 26 C6 12 18 2 32 2 C39 2 44 8 44 14 C44 8 49 2 56 2 C70 2 82 12 82 26 C82 52 44 79 44 79 Z" fill="url(#balloonGrad1)" />
+              <ellipse cx="27" cy="22" rx="8" ry="12" transform="rotate(-25 27 22)" fill="rgba(255,255,255,0.4)" />
+            </g>
+            <!-- Ribbon Bow at bottom of strings -->
+            <g transform="translate(63, 214)">
+              <path d="M25 12 C12 2 2 8 6 18 C10 25 22 18 25 14 Z" fill="#8C1219" />
+              <path d="M25 12 C38 2 48 8 44 18 C40 25 28 18 25 14 Z" fill="#A31621" />
+              <path d="M23 15 L14 38 L21 34 L25 16 Z" fill="#700910" />
+              <path d="M27 15 L36 38 L29 34 L25 16 Z" fill="#8C1219" />
+              <circle cx="25" cy="13" r="4.5" fill="#63070c" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Cute Heart Cat Sticker (Top Right) -->
+        <div class="cat-sticker heart-cat" aria-hidden="true">
+          <svg viewBox="0 0 180 165" class="svg-cat">
+            <!-- Ears -->
+            <path d="M42 58 L30 16 L72 38 Z" fill="#F4EDE6" stroke="#D8C8BC" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M44 50 L36 24 L64 39 Z" fill="#F7C5CE" />
+            <path d="M138 58 L150 16 L108 38 Z" fill="#F4EDE6" stroke="#D8C8BC" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M136 50 L144 24 L116 39 Z" fill="#F7C5CE" />
+            <!-- Head & body -->
+            <ellipse cx="90" cy="118" rx="48" ry="38" fill="#F7F1EB" stroke="#D8C8BC" stroke-width="2.5" />
+            <ellipse cx="90" cy="74" rx="54" ry="44" fill="#FFFDFB" stroke="#D8C8BC" stroke-width="2.5" />
+            <!-- Soft cream forehead patch -->
+            <ellipse cx="64" cy="48" rx="18" ry="12" transform="rotate(-15 64 48)" fill="#EEDFD3" opacity="0.65" />
+            <ellipse cx="116" cy="48" rx="18" ry="12" transform="rotate(15 116 48)" fill="#EEDFD3" opacity="0.65" />
+            <!-- Big shiny puppy-cat eyes -->
+            <circle cx="67" cy="72" r="10.5" fill="#2A1C1A" />
+            <circle cx="64" cy="68.5" r="3.8" fill="#FFFFFF" />
+            <circle cx="70.5" cy="75" r="1.8" fill="#FFFFFF" />
+            <circle cx="113" cy="72" r="10.5" fill="#2A1C1A" />
+            <circle cx="110" cy="68.5" r="3.8" fill="#FFFFFF" />
+            <circle cx="116.5" cy="75" r="1.8" fill="#FFFFFF" />
+            <!-- Rosy cheeks -->
+            <ellipse cx="51" cy="84" rx="8.5" ry="5" fill="#F5A9B8" opacity="0.7" />
+            <ellipse cx="129" cy="84" rx="8.5" ry="5" fill="#F5A9B8" opacity="0.7" />
+            <!-- Nose & ":3" mouth -->
+            <polygon points="86,81 94,81 90,85.5" fill="#E88B9C" />
+            <path d="M81 88 Q85.5 93 90 87 Q94.5 93 99 88" fill="none" stroke="#6E524D" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Whiskers -->
+            <path d="M35 74 L50 77 M34 83 L49 83" stroke="#CBB7AA" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M145 74 L130 77 M146 83 L131 83" stroke="#CBB7AA" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Paws holding heart -->
+            <ellipse cx="66" cy="118" rx="14" ry="10" transform="rotate(20 66 118)" fill="#FFFDFB" stroke="#D8C8BC" stroke-width="2.2" />
+            <ellipse cx="114" cy="118" rx="14" ry="10" transform="rotate(-20 114 118)" fill="#FFFDFB" stroke="#D8C8BC" stroke-width="2.2" />
+            <!-- Glowing Pink/Red Heart in Paws -->
+            <path d="M90 137 C90 137 68 122 68 108 C68 100 74 95 81 95 C85.5 95 88.5 97.5 90 100.5 C91.5 97.5 94.5 95 99 95 C106 95 112 100 112 108 C112 122 90 137 90 137 Z" fill="#D93848" stroke="#9B1B28" stroke-width="1.8" />
+            <ellipse cx="79" cy="105" rx="3.2" ry="5" transform="rotate(-25 79 105)" fill="rgba(255,255,255,0.45)" />
+            <!-- Little floating hearts -->
+            <path d="M22 44 C22 44 15 39 15 34.5 C15 32 17 30 19.5 30 C20.8 30 21.6 30.8 22 31.8 C22.4 30.8 23.2 30 24.5 30 C27 30 29 32 29 34.5 C29 39 22 44 22 44 Z" fill="#E35D6A" opacity="0.85" />
+            <path d="M156 50 C156 50 150 46 150 42 C150 40 151.6 38.5 153.5 38.5 C154.5 38.5 155.4 39.2 156 40 C156.6 39.2 157.5 38.5 158.5 38.5 C160.4 38.5 162 40 162 42 C162 46 156 50 156 50 Z" fill="#E35D6A" opacity="0.85" />
+          </svg>
+        </div>
+
+        <!-- Satin Bow (Bottom Right) -->
+        <div class="deco deco-bow-right" aria-hidden="true">
+          <svg viewBox="0 0 120 95" class="svg-bow">
+            <defs>
+              <linearGradient id="satinRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D62839" />
+                <stop offset="50%" stop-color="#8C1219" />
+                <stop offset="100%" stop-color="#56080C" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-12 60 45)">
+              <path d="M58 34 L34 86 L48 80 L55 90 L61 38 Z" fill="#700910" />
+              <path d="M62 34 L88 84 L74 79 L67 90 L60 38 Z" fill="#8C1219" />
+              <path d="M58 32 C34 4 8 18 14 40 C20 58 46 44 58 36 Z" fill="url(#satinRed)" />
+              <path d="M62 32 C86 4 112 18 106 40 C100 58 74 44 62 36 Z" fill="url(#satinRed)" />
+              <rect x="52" y="25" width="16" height="16" rx="6" fill="#63070c" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Center Content -->
+        <div class="welcome-content">
+          <div class="date-badge">
+            <span>🎂 20th Birthday</span>
+            <span class="dot">•</span>
+            <span id="welcome-date">08 · 12 · 2006</span>
+          </div>
+
+          <h1 id="welcome-heading" class="hero-hey">HEY <span id="welcome-name">PIKOO NDUTT</span>!!</h1>
+          <p class="hero-subhead">HAPPY 20TH BIRTHDAY!!</p>
+          <p class="hero-italic">Aku bikinin sesuatu buat kamu</p>
+          <p class="hero-script">Do you want to see it?</p>
+
+          <div class="cta-row">
+            <button id="btn-yes" class="btn-burgundy btn-primary-pulse" type="button">Yes!</button>
+            <button id="btn-no" class="btn-burgundy btn-secondary" type="button">No</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: HOW DARE YOU ==================== -->
+    <section id="screen-dare" class="screen" aria-labelledby="dare-heading" hidden>
+      <div class="card-canvas dare-canvas">
+        <div class="cat-sticker grumpy-cat" aria-hidden="true">
+          <svg viewBox="0 0 200 180" class="svg-cat">
+            <!-- Ears -->
+            <path d="M52 68 L36 24 L82 46 Z" fill="#9E7E66" stroke="#5A4232" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M54 60 L44 33 L74 48 Z" fill="#E3AFA8" />
+            <path d="M148 68 L164 24 L118 46 Z" fill="#9E7E66" stroke="#5A4232" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M146 60 L156 33 L126 48 Z" fill="#E3AFA8" />
+            <!-- Head -->
+            <ellipse cx="100" cy="102" rx="58" ry="50" fill="#B5937A" stroke="#5A4232" stroke-width="2.5" />
+            <!-- Tabby stripes -->
+            <path d="M92 54 L94 68 M100 52 L100 69 M108 54 L106 68" stroke="#6B4E3B" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M46 92 L62 96 M45 102 L60 103 M154 92 L138 96 M155 102 L140 103" stroke="#6B4E3B" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Cream muzzle -->
+            <ellipse cx="100" cy="121" rx="26" ry="18" fill="#F2E4D8" />
+            <!-- Angry Grumpy Eyes -->
+            <circle cx="77" cy="96" r="10.5" fill="#D4A64A" stroke="#3D2B1F" stroke-width="1.8" />
+            <ellipse cx="77" cy="96" rx="4.2" ry="8" fill="#1F1612" />
+            <circle cx="75" cy="93" r="2" fill="#FFFFFF" />
+            <circle cx="123" cy="96" r="10.5" fill="#D4A64A" stroke="#3D2B1F" stroke-width="1.8" />
+            <ellipse cx="123" cy="96" rx="4.2" ry="8" fill="#1F1612" />
+            <circle cx="121" cy="93" r="2" fill="#FFFFFF" />
+            <!-- Angry slanted eyebrows -->
+            <path d="M62 82 L89 90" stroke="#4A3426" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M138 82 L111 90" stroke="#4A3426" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Nose & grumpy frown -->
+            <polygon points="95,111 105,111 100,117" fill="#D17A7E" />
+            <path d="M90 126 Q100 119 110 126" fill="none" stroke="#4A3426" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Whiskers -->
+            <path d="M32 108 L64 114 M30 119 L64 120 M34 130 L66 125" stroke="#5A4232" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M168 108 L136 114 M170 119 L136 120 M166 130 L134 125" stroke="#5A4232" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Two cute pink ribbon bows on ears! -->
+            <g transform="translate(46, 36) rotate(-25)">
+              <path d="M14 10 C4 1 0 9 4 15 C8 19 14 14 14 11 Z" fill="#F46C8C" />
+              <path d="M14 10 C24 1 28 9 24 15 C20 19 14 14 14 11 Z" fill="#FF8DA8" />
+              <circle cx="14" cy="11" r="3.5" fill="#D94568" />
+            </g>
+            <g transform="translate(128, 25) rotate(25)">
+              <path d="M14 10 C4 1 0 9 4 15 C8 19 14 14 14 11 Z" fill="#FF8DA8" />
+              <path d="M14 10 C24 1 28 9 24 15 C20 19 14 14 14 11 Z" fill="#F46C8C" />
+              <circle cx="14" cy="11" r="3.5" fill="#D94568" />
+            </g>
+            <!-- Anger vein mark -->
+            <path d="M158 55 Q152 62 158 67 M167 55 Q161 62 167 67" stroke="#C91D2A" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h2 id="dare-heading" class="dare-title">HOW DARE YOU!!!</h2>
+        <p class="dare-sub">Udah dibikinin spesial buat Pikoo Ndutt, masa nggak mau liat sih 🥺</p>
+        <button id="btn-back" class="btn-burgundy" type="button">Click back</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: CLOSED ENVELOPE ==================== -->
+    <section id="screen-envelope-closed" class="screen" aria-labelledby="env-closed-heading" hidden>
+      <div class="card-canvas envelope-canvas">
+        <div class="envelope-stage">
+          <button id="envelope-closed-trigger" class="envelope-btn" type="button" aria-label="Buka amplop ulang tahun">
+            <div class="envelope closed">
+              <div class="env-back"></div>
+              <div class="env-flap-top"></div>
+              <div class="env-pocket-left"></div>
+              <div class="env-pocket-right"></div>
+              <div class="env-pocket-bottom"></div>
+              <!-- Crimson Wax Seal -->
+              <div class="wax-seal" aria-hidden="true">
+                <div class="wax-outer">
+                  <div class="wax-inner">20 ♥</div>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <h2 id="env-closed-heading" class="env-caption">A special letter for you, Pikoo</h2>
+        <button id="btn-open-envelope" class="btn-burgundy" type="button">Click here to open</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: PEEKING LETTER ==================== -->
+    <section id="screen-envelope-open" class="screen" aria-labelledby="env-open-heading" hidden>
+      <div class="card-canvas envelope-canvas">
+        <div class="envelope-stage peeking-stage">
+          <button id="envelope-open-trigger" class="envelope-btn" type="button" aria-label="Tarik keluar surat">
+            <div class="envelope opened">
+              <div class="env-flap-opened"></div>
+              <div class="env-back"></div>
+              <!-- Scalloped Letter Peeking -->
+              <div class="letter-peek">
+                <div class="letter-peek-inner">
+                  <p class="peek-title">Happy 20th birthday to my favorite person, Pikoo Ndutt</p>
+                  <p class="peek-lines">You've brought so much light, laughter, and love into my life...</p>
+                </div>
+              </div>
+              <div class="env-pocket-left"></div>
+              <div class="env-pocket-right"></div>
+              <div class="env-pocket-bottom"></div>
+              <div class="wax-seal wax-low" aria-hidden="true">
+                <div class="wax-outer">
+                  <div class="wax-inner">♥</div>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <h2 id="env-open-heading" class="sr-only">Tap the letter</h2>
+        <button id="btn-tap-letter" class="btn-burgundy" type="button">Tap the letter</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: FULL LETTER ==================== -->
+    <section id="screen-letter" class="screen" aria-labelledby="letter-heading" hidden>
+      <div class="card-canvas letter-scene">
+        <!-- Side Balloons & Birthday Cat -->
+        <div class="letter-side-deco" aria-hidden="true">
+          <svg viewBox="0 0 150 220" class="svg-balloons-small">
+            <path d="M50 85 Q65 140 75 190" stroke="#8C1219" stroke-width="1.6" fill="none" opacity="0.65" />
+            <path d="M98 78 Q86 135 75 190" stroke="#8C1219" stroke-width="1.6" fill="none" opacity="0.65" />
+            <g transform="translate(15, 22) rotate(-10)">
+              <path d="M34 62 C34 62 4 41 4 21 C4 10 14 2 24 2 C30 2 34 6 34 11 C34 6 38 2 44 2 C54 2 64 10 64 21 C64 41 34 62 34 62 Z" fill="url(#balloonGrad1)" />
+              <ellipse cx="21" cy="17" rx="5.5" ry="8.5" transform="rotate(-25 21 17)" fill="rgba(255,255,255,0.35)" />
+            </g>
+            <g transform="translate(62, 16) rotate(12)">
+              <path d="M36 66 C36 66 5 44 5 22 C5 10 15 2 26 2 C32 2 36 6 36 11 C36 6 40 2 46 2 C57 2 67 10 67 22 C67 44 36 66 36 66 Z" fill="url(#balloonGrad2)" />
+              <ellipse cx="22" cy="18" rx="6" ry="9" transform="rotate(-25 22 18)" fill="rgba(255,255,255,0.38)" />
+            </g>
+            <g transform="translate(36, 70)">
+              <path d="M36 66 C36 66 5 44 5 22 C5 10 15 2 26 2 C32 2 36 6 36 11 C36 6 40 2 46 2 C57 2 67 10 67 22 C67 44 36 66 36 66 Z" fill="url(#balloonGrad1)" />
+              <ellipse cx="22" cy="18" rx="6" ry="9" transform="rotate(-25 22 18)" fill="rgba(255,255,255,0.38)" />
+            </g>
+            <g transform="translate(54, 180)">
+              <path d="M21 10 C10 2 2 7 5 15 C8 21 18 15 21 12 Z" fill="#8C1219" />
+              <path d="M21 10 C32 2 40 7 37 15 C34 21 24 15 21 12 Z" fill="#A31621" />
+              <circle cx="21" cy="11" r="3.8" fill="#63070c" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Scalloped Letter Paper -->
+        <article class="letter-paper">
+          <div class="letter-top-cat" aria-hidden="true">
+            <!-- Mini party cat stamp -->
+            <svg viewBox="0 0 110 95" class="svg-mini-cat">
+              <!-- Party Hat -->
+              <polygon points="55,4 40,34 70,34" fill="#9E1B24" stroke="#6B0E14" stroke-width="1.8" />
+              <circle cx="55" cy="4" r="4.5" fill="#F4C752" />
+              <path d="M46 20 L64 20" stroke="#F4C752" stroke-width="2.2" />
+              <!-- Ears -->
+              <path d="M30 48 L22 25 L45 36 Z" fill="#FFFDFB" stroke="#CBB7AA" stroke-width="2" />
+              <path d="M80 48 L88 25 L65 36 Z" fill="#FFFDFB" stroke="#CBB7AA" stroke-width="2" />
+              <!-- Head -->
+              <ellipse cx="55" cy="58" rx="30" ry="24" fill="#FFFDFB" stroke="#CBB7AA" stroke-width="2" />
+              <circle cx="44" cy="55" r="4.2" fill="#2A1C1A" />
+              <circle cx="42.8" cy="53.6" r="1.4" fill="#FFF" />
+              <circle cx="66" cy="55" r="4.2" fill="#2A1C1A" />
+              <circle cx="64.8" cy="53.6" r="1.4" fill="#FFF" />
+              <ellipse cx="36" cy="62" rx="4.5" ry="2.6" fill="#F5A9B8" opacity="0.8" />
+              <ellipse cx="74" cy="62" rx="4.5" ry="2.6" fill="#F5A9B8" opacity="0.8" />
+              <polygon points="52,61 58,61 55,64" fill="#E88B9C" />
+              <path d="M49 66 Q52 70 55 65 Q58 70 61 66" fill="none" stroke="#6E524D" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <h2 id="letter-heading" class="letter-greeting"></h2>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-footer">
+            <p id="letter-closing" class="letter-closing"></p>
+            <p id="letter-sender" class="letter-sender"></p>
+          </div>
+          <div id="letter-stamp" class="love-stamp" aria-hidden="true">I love you</div>
+        </article>
+
+        <div class="letter-actions">
+          <button id="btn-to-memories" class="btn-burgundy btn-primary-pulse" type="button">
+            See Our Memories 📸
+          </button>
+          <button id="btn-back-env" class="btn-outline" type="button">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: MEMORIES & 20TH WISH ==================== -->
+    <section id="screen-memories" class="screen" aria-labelledby="memories-heading" hidden>
+      <div class="card-canvas memories-canvas">
+        <div class="memories-header">
+          <span class="memories-pill">Pikoo Ndutt • 08-12-2006</span>
+          <h2 id="memories-heading" class="memories-title">Our Special Moments</h2>
+          <p class="memories-subtitle">Dua momen favorit yang nggak bakal pernah terganti 💕</p>
+        </div>
+
+        <div id="memories-grid" class="memories-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <!-- Interactive 20th Birthday Cake Wish -->
+        <div class="cake-widget">
+          <div class="cake-header">
+            <span class="cake-badge">🎂 Make a Wish for 20!</span>
+            <p id="cake-instruction" class="cake-instruction">Tap lilinnya untuk tiup lilin ulang tahun ke-20!</p>
+          </div>
+
+          <button id="cake-btn" class="cake-btn" type="button" aria-label="Tiup lilin kue ulang tahun ke 20">
+            <svg viewBox="0 0 220 150" class="svg-cake">
+              <!-- Plate -->
+              <ellipse cx="110" cy="136" rx="84" ry="10" fill="#E8D8CC" />
+              <!-- Bottom Cake Tier -->
+              <rect x="44" y="88" width="132" height="44" rx="12" fill="#9E1B24" />
+              <path d="M44 96 Q58 108 72 96 Q86 108 100 96 Q114 108 128 96 Q142 108 156 96 Q170 108 176 96 L176 88 L44 88 Z" fill="#FFF7F2" />
+              <!-- Top Cake Tier -->
+              <rect x="64" y="54" width="92" height="36" rx="10" fill="#B5232E" />
+              <path d="M64 62 Q76 72 88 62 Q100 72 112 62 Q124 72 136 62 Q148 72 156 62 L156 54 L64 54 Z" fill="#FFF7F2" />
+              <!-- "20" text on cake -->
+              <text x="110" y="120" text-anchor="middle" fill="#FFF7F2" font-family="Playfair Display, serif" font-weight="800" font-size="18">20</text>
+              <!-- Two Candles ("2" and "0" / two pink candles) -->
+              <rect x="90" y="30" width="8" height="24" rx="3" fill="#F5A9B8" />
+              <rect x="122" y="30" width="8" height="24" rx="3" fill="#F5A9B8" />
+              <!-- Wicks -->
+              <line x1="94" y1="25" x2="94" y2="30" stroke="#4A3426" stroke-width="2" />
+              <line x1="126" y1="25" x2="126" y2="30" stroke="#4A3426" stroke-width="2" />
+              <!-- Flames -->
+              <g id="candle-flames" class="candle-flames">
+                <path d="M94 8 Q101 18 94 25 Q87 18 94 8 Z" fill="#FFB703" />
+                <path d="M94 13 Q97 19 94 24 Q91 19 94 13 Z" fill="#FFF3B0" />
+                <path d="M126 8 Q133 18 126 25 Q119 18 126 8 Z" fill="#FFB703" />
+                <path d="M126 13 Q129 19 126 24 Q123 19 126 13 Z" fill="#FFF3B0" />
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <div class="memories-actions">
+          <button id="btn-back-letter" class="btn-outline" type="button">← Baca Surat Lagi</button>
+          <button id="btn-replay" class="btn-burgundy" type="button">Replay from Start 🎀</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-card">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup foto">✕</button>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+      <h3 id="lightbox-title" class="lightbox-title"></h3>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
