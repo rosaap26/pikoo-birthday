@@ -152,15 +152,44 @@
     if (e.target === lightbox) closeLightbox();
   });
 
-  // ==================== MUSIC ENGINE (MP3 + Built-in Music Box) ====================
+  // ==================== MUSIC ENGINE (Spotify + MP3 + Built-in Music Box) ====================
   const musicBtn = document.getElementById("music-toggle");
   const musicLabel = document.getElementById("music-label");
+  const spotifyDock = document.getElementById("spotify-dock");
+  const spotifyClose = document.getElementById("spotify-close");
+  const spotifyIframe = document.getElementById("spotify-iframe");
+  const spotifyExtLink = document.getElementById("spotify-ext-link");
+
+  if (spotifyIframe && cfg.spotifyEmbedUrl) spotifyIframe.src = cfg.spotifyEmbedUrl;
+  if (spotifyExtLink && cfg.spotifyTrackUrl) spotifyExtLink.href = cfg.spotifyTrackUrl;
+
   let isPlaying = false;
   let audioEl = null;
   let useCustomAudio = false;
   let audioCtx = null;
   let melodyTimer = null;
   let noteIndex = 0;
+
+  function openSpotifyDock() {
+    if (!spotifyDock) return;
+    spotifyDock.classList.remove("hidden");
+    document.body.classList.add("has-spotify-dock");
+  }
+
+  function closeSpotifyDock() {
+    if (!spotifyDock) return;
+    spotifyDock.classList.add("hidden");
+    document.body.classList.remove("has-spotify-dock");
+  }
+
+  spotifyClose?.addEventListener("click", closeSpotifyDock);
+
+  // If Pikoo taps inside the Spotify iframe to play "About You", stop built-in chime so songs don't clash
+  window.addEventListener("blur", () => {
+    if (document.activeElement === spotifyIframe) {
+      stopMusic();
+    }
+  });
 
   // Gentle romantic Happy Birthday + warm chord progression frequencies (Hz)
   const MUSIC_BOX_MELODY = [
@@ -271,6 +300,10 @@
   }
 
   musicBtn?.addEventListener("click", () => {
+    if (spotifyDock && spotifyDock.classList.contains("hidden")) {
+      openSpotifyDock();
+      return;
+    }
     if (isPlaying) stopMusic();
     else startMusic();
   });
@@ -380,6 +413,7 @@
   // ==================== NAVIGATION WIRING ====================
   document.getElementById("btn-yes")?.addEventListener("click", () => {
     startMusic();
+    openSpotifyDock();
     launchConfetti(55);
     showScreen("envClosed");
   });

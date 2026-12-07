@@ -159,6 +159,96 @@ body {
   to { height: 14px; }
 }
 
+/* Floating Spotify Dock */
+.spotify-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: min(94vw, 400px);
+  z-index: 65;
+  background: rgba(255, 250, 246, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(140, 18, 25, 0.22);
+  border-radius: 18px;
+  padding: 8px 10px 10px;
+  box-shadow: 0 14px 32px rgba(72, 10, 16, 0.22);
+  animation: dockIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.spotify-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+
+.spotify-dock-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotify-dock-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.spotify-ext-link {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--burgundy-light);
+  text-decoration: none;
+}
+
+.spotify-ext-link:hover {
+  text-decoration: underline;
+}
+
+.spotify-close {
+  border: none;
+  background: rgba(140, 18, 25, 0.1);
+  color: var(--burgundy);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spotify-iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border-radius: 12px;
+}
+
+body.has-spotify-dock .stage {
+  padding-bottom: 145px;
+}
+
 /* Main Stage & Screen Transitions */
 .stage {
   position: relative;

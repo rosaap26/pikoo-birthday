@@ -11,10 +11,11 @@ window.BIRTHDAY_CONFIG = {
   senderName: "Cewe mu tercantik",
 
   // Musik latar:
-  // Jika file audio custom (misal lagu Hannah Montana) ditaruh di assets/music.mp3, itu yang akan diputar.
-  // Jika belum ada, website otomatis memutar melodi kotak musik ceria bawaan.
+  // Embed Spotify resmi untuk lagu "Kasih Putih" + dukungan file audio lokal opsional.
   musicFile: "assets/music.mp3",
-  musicTitle: "Hannah Montana Vibes ♪",
+  musicTitle: "Kasih Putih ♪",
+  spotifyTrackUrl: "https://open.spotify.com/track/7I1oR7hrAV4uTVpz3IWCCy?si=0d46026664b546a7",
+  spotifyEmbedUrl: "https://open.spotify.com/embed/track/7I1oR7hrAV4uTVpz3IWCCy?utm_source=generator",
 
   // Dua foto kenangan:
   photos: [
@@ -40,13 +41,12 @@ window.BIRTHDAY_CONFIG = {
     }
   ],
 
-  // Isi surat ulang tahun (romantis namun lucu, Bahasa Indonesia + Inggris):
+  // Isi surat ulang tahun (romantis namun lucu):
   letterGreeting: "Happy 20th Birthday to my favorite person, Pikoo Ndutt,",
   letterParagraphs: [
-    "Selamat resmi masuk kepala dua, Ndutt! Welcome to your 20s—secara KTP udah makin dewasa, walau kadang manjanya, ngambek gemesnya, sama lucunya masih tetap jadi Pikoo yang sama yang bikin aku jatuh hati tiap hari.",
-    "Thank you for bringing so much laughter, warmth, and chaos yang manis ke hidupku. Dari awal kita ketemu sampai sekarang, kamu selalu jadi orang yang paling bisa bikin hari yang capek langsung terasa ringan lagi.",
-    "Di umur 20 ini, semoga semua hal baik pelan-pelan datang ke kamu—makin sehat, makin bahagia, semua impian kamu dimudahkan, dan semoga sabarnya menghadapi aku juga nambah banyak ya hehe.",
-    "No matter how old we get, I'm so lucky to have you by my side. Happy birthday, sayangku—love you today, tomorrow, and always!"
+    "Yeayyy ndutt sudah besarr, sekarang sudah kepala 2 semoga di umur ndutt yang ke 20 ini ndutt semakin dewasaa, rajin ke gereja, makin sayang sama mama papa dan gak lupa akuu, dilancarkan rejekinya dan semua urusan nya di permudah dan satu belajar control emosi kamu, dan ego kamu. 😠",
+    "Thank you for bringing so much laughter, warmth, and chaos yang manis ke hidupku. Dari awal kita ketemu sampai sekarang, kamu selalu jadi orang yang paling bisa bikin capek ku langsung hilang kalo ketemu sama mu. Selalu nemenin aku di tengah kesibukan kamu, mengusahakan apa yang aku mau, nemenin aku kulinerann, muter muter gajelas dan lain lainnya hehehe.",
+    "Semoga kebahagiaan kita bisa berlangsung lebih lama lagi, I'm so lucky to have you by my side. Happy birthday, sayangku—love you today, tomorrow, and always!"
   ],
   letterClosing: "With all my love,",
   letterStamp: "I love you"
