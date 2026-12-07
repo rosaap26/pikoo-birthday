@@ -263,20 +263,24 @@
   }
 
   function startMusic() {
+    musicBtn?.classList.remove("hidden");
+
+    // Jika pakai Spotify embed (Kasih Putih) dan tidak ada file MP3 lokal,
+    // jangan putar melodi Happy Birthday bawaan agar tidak mengganggu lagu Kasih Putih.
+    if (cfg.spotifyEmbedUrl && !useCustomAudio) {
+      if (musicLabel) musicLabel.textContent = cfg.musicTitle || "Kasih Putih ♪";
+      return;
+    }
+
     if (isPlaying) return;
     isPlaying = true;
-    musicBtn?.classList.remove("hidden");
     musicBtn?.classList.add("playing");
     if (musicLabel) musicLabel.textContent = cfg.musicTitle || "Playing ♪";
 
     if (useCustomAudio && audioEl) {
       audioEl.play().catch(() => {
-        // Fallback to Web Audio if custom fails
         useCustomAudio = false;
-        startWebAudioMelody();
       });
-    } else {
-      startWebAudioMelody();
     }
   }
 
@@ -300,6 +304,14 @@
   }
 
   musicBtn?.addEventListener("click", () => {
+    if (cfg.spotifyEmbedUrl && !useCustomAudio) {
+      if (spotifyDock && spotifyDock.classList.contains("hidden")) {
+        openSpotifyDock();
+      } else {
+        closeSpotifyDock();
+      }
+      return;
+    }
     if (spotifyDock && spotifyDock.classList.contains("hidden")) {
       openSpotifyDock();
       return;
